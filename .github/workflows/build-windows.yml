@@ -1,0 +1,55 @@
+name: Build Windows Executable (ETS BAMS SERVICES.exe)
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    name: Compiler ETS BAMS SERVICES.exe (Windows x64)
+    runs-on: windows-latest
+
+    steps:
+      - name: Récupérer le code source
+        uses: actions/checkout@v4
+
+      - name: Configurer Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Installer les dépendances
+        run: npm install --no-audit --no-fund
+
+      - name: Compiler l'application web et les exécutables Windows (portable & NSIS)
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npm run electron:build
+
+      - name: Vérifier les fichiers générés
+        shell: pwsh
+        run: |
+          if (Test-Path release) {
+            Get-ChildItem -Path release -File | Format-Table Name, Length
+          } else {
+            Write-Error "Le dossier release est introuvable."
+            exit 1
+          }
+
+      - name: Publier les artefacts Windows téléchargeables
+        uses: actions/upload-artifact@v4
+        with:
+          name: ETS-BAMS-SERVICES-Windows-x64
+          path: |
+            release/ETS BAMS SERVICES.exe
+            release/ETS BAMS SERVICES Setup.exe
+          if-no-files-found: error
+          retention-days: 30

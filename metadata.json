@@ -1,0 +1,6 @@
+{
+  "name": "ETS BAMS SERVICES.EXE",
+  "description": "Application bureau de facturation locale hors ligne (sans TVA, USD/CDF) pour ETS BAM SERVICES — Ets. BAMS BOUTIQUE, AGENCE DE VOYAGE à Kinshasa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
