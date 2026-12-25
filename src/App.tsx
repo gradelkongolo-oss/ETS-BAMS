@@ -17,6 +17,7 @@ import { DashboardView } from './components/DashboardView';
 import { DocumentPreviewModal } from './components/DocumentPreviewModal';
 import { EkMonogram } from './components/EkMonogram';
 import { HistoryView } from './components/HistoryView';
+import { InstallAppButton } from './components/InstallAppButton';
 import { InvoiceEditorView } from './components/InvoiceEditorView';
 import { SettingsView } from './components/SettingsView';
 import {
@@ -607,6 +608,11 @@ export default function App() {
               </button>
             </div>
           )}
+
+          {/* PWA Install Button (hidden automatically in Electron or standalone mode) */}
+          <div className="px-3 pb-3">
+            <InstallAppButton />
+          </div>
 
           {/* Sidebar Footer: Discrete EK circular monogram */}
           <div className="flex items-center justify-between border-t border-white/10 px-5 py-4">
